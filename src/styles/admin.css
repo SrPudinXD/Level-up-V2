@@ -1,0 +1,367 @@
+/* 🎮 Level-Up Gamer — Panel de Administración */
+
+/* === VARIABLES === */
+:root {
+  --bg-admin: #0b0c10;
+  --surface-admin: #14171a;
+  --surface-glass: rgba(25, 30, 35, 0.6);
+  --text-admin: #e6e6e6;
+  --muted-admin: #9aa0a6;
+  --primary-admin: #00ccff;
+  --accent-admin: #39ff14;
+  --radius-admin: 14px;
+  --shadow-admin: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --transition-admin: all 0.3s ease;
+  --sidebar-width: 240px;
+}
+
+/* === LAYOUT PRINCIPAL === */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-admin);
+  color: var(--text-admin);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar h2 {
+  color: var(--accent-admin);
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar a {
+  color: var(--text-admin);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: var(--radius-admin);
+  transition: var(--transition-admin);
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--primary-admin);
+  transform: translateX(4px);
+}
+
+.sidebar a.active {
+  background: rgba(0, 204, 255, 0.15);
+  color: var(--primary-admin);
+}
+
+/* === CONTENIDO === */
+.admin-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* === TARJETAS === */
+.card {
+  background: var(--surface-admin);
+  border-radius: var(--radius-admin);
+  padding: 20px;
+  box-shadow: var(--shadow-admin);
+  transition: var(--transition-admin);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* === BOTONES === */
+.btn {
+  background: var(--primary-admin);
+  color: #081016;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-admin);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-admin);
+}
+
+.btn:hover {
+  background: var(--accent-admin);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-admin);
+  padding: 10px 16px;
+  border-radius: var(--radius-admin);
+  cursor: pointer;
+  transition: var(--transition-admin);
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary-admin);
+  color: var(--primary-admin);
+  transform: translateY(-2px);
+}
+
+/* === FORMULARIOS === */
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface-glass);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-admin);
+  color: var(--text-admin);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--primary-admin);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* === TABLAS (si agregas CRUD tabular) === */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 10px;
+  text-align: left;
+}
+
+.table th {
+  color: var(--accent-admin);
+  font-weight: 600;
+}
+
+.table tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* === DASHBOARD GRID === */
+.dashboard-grid .card {
+  text-align: center;
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-grid .card h3 {
+  margin-bottom: 8px;
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.admin-content h1,
+.dashboard-grid .card {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .admin-content {
+    padding: 20px;
+  }
+}
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-header h1 {
+  color: var(--primary);
+}
+
+.admin-item {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.actions .btn,
+.actions .btn-ghost {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.actions .btn-ghost {
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+
+.producto-form {
+  background: #111;
+  color: var(--texto);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 0 10px rgba(0, 255, 100, 0.3);
+  margin-top: 30px;
+}
+
+.producto-form input,
+.producto-form textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--verde);
+  background: #0b0b0b;
+  color: #e5e5e5;
+}
+
+.producto-form label {
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.producto-form .btn {
+  margin-top: 10px;
+  background: var(--verde);
+  color: #000;
+  font-weight: bold;
+}
+/* === Alinear botones en tabla de productos === */
+.table td {
+  vertical-align: middle;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.acciones .btn,
+.acciones .btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.acciones .btn-ghost {
+  border: 1px solid var(--verde);
+  color: var(--verde);
+  background: transparent;
+}
+
+.acciones .btn-ghost:hover {
+  background: rgba(0, 255, 100, 0.1);
+}
+/* 🔧 Alineación perfecta para botones de acciones */
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-accion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.btn-accion.eliminar {
+  background: rgba(255, 70, 70, 0.1);
+  border: 1px solid #ff4646;
+  color: #ff4646;
+}
+
+.btn-accion.eliminar:hover {
+  background: rgba(255, 70, 70, 0.25);
+}
+
+.btn-accion.editar {
+  background: rgba(0, 255, 100, 0.1);
+  border: 1px solid var(--verde);
+  color: var(--verde);
+}
+
+.btn-accion.editar:hover {
+  background: rgba(0, 255, 100, 0.25);
+}
+
+/* Mantiene la altura y centra verticalmente el contenido de la celda */
+.table td {
+  vertical-align: middle;
+  padding: 10px 6px;
+}
